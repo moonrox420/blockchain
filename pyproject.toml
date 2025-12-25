@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockchain-v3"
+version = "3.0.0"
+description = "Enhanced blockchain system with UTXO model and async operations"
+authors = [
+    {name = "Developer", email = "dev@example.com"}
+]
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.20.0",
+    "pycryptodome>=3.15.0",
+    "aiosqlite>=0.17.0"
+]
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
+exclude = ["tests*", "docs*"]
+
+[tool.pyright]
+include = ["**/*.py"]
+exclude = ["**/__pycache__", "**/.venv"]
+pythonVersion = "3.9"
+typeCheckingMode = "basic"
